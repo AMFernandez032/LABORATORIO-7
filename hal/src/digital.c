@@ -35,12 +35,13 @@ SPDX-License-Identifier: MIT
 #include "digital.h"
 #include <stdlib.h>
 #include "chip.h"
+#include "placa.h"
 /* === Macros definitions ====================================================================== */
 
 /* === Private data type declarations ========================================================== */
 struct digital_output_s {
     uint32_t puerto;
-    uint8_t terminal;
+    uint8_t terminal; /*no es un pin sino un bit del GPIO*/
     bool inverted;
 };
 struct digital_input_s {
