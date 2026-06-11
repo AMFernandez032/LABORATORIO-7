@@ -35,7 +35,7 @@ SPDX-License-Identifier: MIT
 #include "digital.h"
 #include <stdlib.h>
 #include "chip.h"
-#include "placa.h"
+//#include "placa.h"
 /* === Macros definitions ====================================================================== */
 
 /* === Private data type declarations ========================================================== */
