@@ -49,14 +49,17 @@ static board_t board;
 
 /* === Private function definitions ============================================================ */
 
+
 /* === Public function implementation ========================================================== */
 int main(void){
     uint8_t entrada[4]={4,3,2,1};
     uint16_t frecuencia = 0;
 
-    board = BoardCreate();
+      board = BoardCreate();
+
     DisplayWriteBCD(board->display, entrada, sizeof(entrada));
     while (true){
+        
         if (DigitalInputHasActivate(board->accept)){
             if(frecuencia == 0){
                 frecuencia = 100;
@@ -67,14 +70,16 @@ int main(void){
             }
             DisplayFlashDigits(board->display,0 ,3, frecuencia);
         }
-
+            
         if (DigitalInputHasActivate(board->cancel)){
             DisplayToggleDots(board->display, 0, 3);
         }
-
+          
         if (DigitalInputHasActivate(board->f1)){
+          
             entrada[3] = (entrada[3]+1) % 10;
             DisplayWriteBCD(board->display, entrada, sizeof(entrada));
+            
         }
 
         if (DigitalInputHasActivate(board->f2)){

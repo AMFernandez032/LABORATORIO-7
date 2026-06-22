@@ -33,9 +33,7 @@ SPDX-License-Identifier: MIT
 /* === Headers files inclusions ================================================================ */
 
 #include "bsp.h"
-#include "chip.h"
 #include "poncho.h"
-#include "digital.h"
 #include "board.h"
 /* === Macros definitions ====================================================================== */
 
@@ -43,10 +41,10 @@ SPDX-License-Identifier: MIT
 
 
 /* === Private function declarations =========================================================== */
-static struct board_s board;
+static struct board_s board; // AGREGADO 
 
 static void DigitsInit(void);
-static void SegmentInit(void);
+static void SegmentsInit(void);
 static void BuzzerInit(void);
 static void KeysInit(void);
 
@@ -113,9 +111,9 @@ static void SegmentsInit(void){
     Chip_GPIO_SetPinState(LPC_GPIO_PORT,SEGMENT_F_GPIO, SEGMENT_F_BIT, false);
     Chip_GPIO_SetPinDIR(LPC_GPIO_PORT,SEGMENT_F_GPIO, SEGMENT_F_BIT,true);
 
-    Chip_SCU_PinMuxSet(SEGMENT_G_PORT, SEGMENT_F_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_INACT|SEGMENT_G_FUNC);
+    Chip_SCU_PinMuxSet(SEGMENT_G_PORT, SEGMENT_G_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_INACT|SEGMENT_G_FUNC);
     Chip_GPIO_SetPinState(LPC_GPIO_PORT,SEGMENT_G_GPIO, SEGMENT_G_BIT, false);
-    Chip_GPIO_SetPinDIR(LPC_GPIO_PORT,SEGMENT_F_GPIO, SEGMENT_F_BIT,true);
+    Chip_GPIO_SetPinDIR(LPC_GPIO_PORT,SEGMENT_G_GPIO, SEGMENT_G_BIT,true);
 
     Chip_SCU_PinMuxSet(SEGMENT_P_PORT, SEGMENT_P_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_INACT|SEGMENT_P_FUNC);
     Chip_GPIO_SetPinState(LPC_GPIO_PORT,SEGMENT_P_GPIO, SEGMENT_P_BIT, false);
@@ -125,26 +123,26 @@ static void SegmentsInit(void){
 
 static void BuzzerInit(void){
     Chip_SCU_PinMuxSet(BUZZER_PORT, BUZZER_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_INACT|BUZZER_FUNC);
-    board.buzzer = DigitalOutputCreate(BUZZER_GPIO,BUZZER_BIT);                                 //corregí board.buzzer ,saco false
+    board.buzzer = DigitalOutputCreate(BUZZER_GPIO,BUZZER_BIT);       //corregí board.buzzer ,saco false
 }
 
 static void KeysInit(void){
     Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_ACCEPT_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_ACCEPT_FUNC);
     board.accept = DigitalInputCreate(KEY_ACCEPT_GPIO,KEY_ACCEPT_BIT,false);
 
-    Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_CANCEL_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_CANCEL_FUNC);
-    board.cancel = DigitalInputCreate(KEY_F1_GPIO,KEY_F1_BIT,false);
+    Chip_SCU_PinMuxSet(KEY_CANCEL_PORT, KEY_CANCEL_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_CANCEL_FUNC);
+    board.cancel = DigitalInputCreate(KEY_CANCEL_GPIO,KEY_CANCEL_BIT,false);
 
-    Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_ACCEPT_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F1_FUNC);
+    Chip_SCU_PinMuxSet(KEY_F1_PORT, KEY_F1_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F1_FUNC);
     board.f1 = DigitalInputCreate(KEY_F1_GPIO,KEY_F1_BIT,false);
 
-    Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_ACCEPT_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F2_FUNC);
+    Chip_SCU_PinMuxSet(KEY_F2_PORT, KEY_F2_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F2_FUNC);
     board.f2 = DigitalInputCreate(KEY_F2_GPIO,KEY_F2_BIT,false);
 
-    Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_ACCEPT_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F3_FUNC);
+    Chip_SCU_PinMuxSet(KEY_F3_PORT, KEY_F3_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F3_FUNC);
     board.f3 = DigitalInputCreate(KEY_F3_GPIO,KEY_F3_BIT,false);
 
-    Chip_SCU_PinMuxSet(KEY_ACCEPT_PORT, KEY_ACCEPT_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F4_FUNC);
+    Chip_SCU_PinMuxSet(KEY_F4_PORT, KEY_F4_PIN, SCU_MODE_INBUFF_EN|SCU_MODE_PULLUP|KEY_F4_FUNC);
     board.f4 = DigitalInputCreate(KEY_F4_GPIO,KEY_F4_BIT,false);
 
 }
@@ -172,11 +170,11 @@ board_t BoardCreate(void){
     BuzzerInit();
     KeysInit();
 
-    board.display = DisplayCreate(4, &(struct display_driver_s){//4 DIGITOS
+      board.display = DisplayCreate(4, &(struct display_driver_s){//4 DIGITOS
         .UpdateDigits = UpdateDigits,
         .UpdateSegments = UpdateSegments,
 
-    }); 
+    } ); 
     return &board;
 }
 

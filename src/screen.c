@@ -67,7 +67,7 @@ static const uint8_t IMAGES[] = {
     SEGMENT_A | SEGMENT_B | SEGMENT_G | SEGMENT_E | SEGMENT_D,       /**< 2*/
     SEGMENT_A | SEGMENT_B | SEGMENT_C | SEGMENT_D | SEGMENT_G,         /**< 3 */
     SEGMENT_B | SEGMENT_C | SEGMENT_F | SEGMENT_G,                  /**< 4 */
-    SEGMENT_A | SEGMENT_B | SEGMENT_C | SEGMENT_D | SEGMENT_E |SEGMENT_F, /**< 5 */
+    SEGMENT_A | SEGMENT_C | SEGMENT_D | SEGMENT_F |SEGMENT_G, /**< 5 */
     SEGMENT_A | SEGMENT_C | SEGMENT_D | SEGMENT_E | SEGMENT_F |SEGMENT_G,                    /**< 6 */
     SEGMENT_A | SEGMENT_B | SEGMENT_C, /**< 7 */
     SEGMENT_A | SEGMENT_B | SEGMENT_C | SEGMENT_D | SEGMENT_E | SEGMENT_F |SEGMENT_G,                                            /**< 8 */
@@ -82,6 +82,8 @@ static display_t DisplayAllocate(void){
     return &instances[0];
 }
 /* === Public function implementation========================================================== */
+
+
 display_t DisplayCreate(uint8_t digits, display_driver_t driver){
     display_t display = DisplayAllocate();
     if(display){
@@ -114,9 +116,27 @@ void DisplayRefresh(display_t display){
 
     display -> driver->UpdateSegments(0X00);
     display -> active_digit= (display->active_digit+1) % display->digits;
+    /*========agregado abajo====*/
+    if(display->active_digit==0){
+        display->flashing_count++;
+        if(display->flashing_count>=display->flashing_frecuency){
+            display->flashing_count=0;
+        }
+    }
     segments = display->display_memory[display->active_digit];
+    if(display->flashing_frecuency>0){
+        if(display->flashing_count>=display->flashing_frecuency/2){
+            if((display->active_digit >= display->flashing_from)&&(display->active_digit<=display->flashing_to))
+            segments=0;
+        }
+    }
+    /*==============agregado=====*/
     display-> driver ->UpdateDigits(display->active_digit);
     display-> driver ->UpdateSegments(segments);
+
+
+
+
 }
 void DisplayFlashDigits(display_t display,uint8_t from,uint8_t to,uint16_t frecuency){
     display->flashing_count=0;
