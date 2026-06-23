@@ -1,0 +1,27 @@
+---
+:source:
+  :file: test/test_reloj.c
+  :dirname: test
+  :basename: test_reloj.c
+:successes:
+- :test: test_reloj_inincia_invalido
+  :line: 8
+  :message: ''
+  :unity_test_time: 0
+- :test: test_ajuste_de_hora
+  :line: 20
+  :message: ''
+  :unity_test_time: 0
+- :test: test_reloj_avanza_un_segundo
+  :line: 30
+  :message: ''
+  :unity_test_time: 0
+:failures: []
+:ignores: []
+:counts:
+  :total: 3
+  :passed: 3
+  :failed: 0
+  :ignored: 0
+:stdout: []
+:time: 0.16840640001464635
